@@ -26,7 +26,7 @@ resource "openstack_networking_subnet_v2" "asir_subnet" {
   gateway_ip  = "192.168.10.1"
   enable_dhcp = true
 
-  dns_nameservers = ["8.8.8.8"]
+  dns_nameservers = ["172.22.0.1"]
 
   # OpenTofu requiere bloques individuales para los pools
   allocation_pool {
@@ -166,7 +166,7 @@ resource "openstack_networking_floatingip_associate_v2" "fip_assoc_vm1" {
 
 resource "openstack_compute_instance_v2" "vm2" {
   name        = "maquina-2"
-  image_name  = var.image
+  image_name  = var.image_vm2
   flavor_name = var.flavor
   key_pair    = var.key_name
 

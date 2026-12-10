@@ -17,6 +17,9 @@ parameters:
   public_network:
     type: string
     description: "Nombre de la red pública"
+  image_vm2:
+    type: string
+    description: "Imagen para la maquina-2"
 
 resources:
 
@@ -35,7 +38,7 @@ resources:
       ip_version: 4
       gateway_ip: 192.168.10.1
       dns_nameservers:
-        - 8.8.8.8
+        - 172.22.0.1
 
   # ---------------- ROUTER ---------------------
   router_asir:
@@ -112,7 +115,7 @@ resources:
     type: OS::Nova::Server
     properties:
       name: maquina-2
-      image: { get_param: image }
+      image: { get_param: image_vm2 }
       flavor: { get_param: flavor }
       key_name: { get_param: key_name }
       networks:
